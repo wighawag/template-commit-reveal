@@ -125,7 +125,7 @@ web/test/lib/placement/reserve.test.ts                 the reserve per avatar
 # e2e, and the fallback when it is down.
 
 .offshoot-omissions                                    this branch's own omission below main's: faucet.e2e.ts, since every burner account is claimed here
-package.json                                           the local fuzd service's scripts, and the LAN package's pnpmDepsHash for this lockfile
+package.json                                           the local fuzd service's scripts
 pnpm-lock.yaml                                         @fuzd/client and the local scheduler
 pnpm-workspace.yaml                                    helper-services/fuzd in the workspace, and drand-client's @noble/hashes declared
 dev/zellij.kdl                                         the local fuzd's pane
