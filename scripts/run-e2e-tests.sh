@@ -318,6 +318,7 @@ cleanup() {
             for pid in $FUZD_TREE; do kill -KILL "$pid" 2>/dev/null || true; done
         fi
         rm -f "$E2E_FUZD_PGID_FILE"
+    fi
 
     # The sign-in host, if we started it. Same rule as the node: only what this
     # run started, by process group, never by port.
