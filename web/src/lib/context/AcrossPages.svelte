@@ -12,9 +12,17 @@
 	import AccountCannotSendModal from '#lib/core/transaction/AccountCannotSendModal.svelte';
 	import ErrorDetailsModal from '#lib/core/transaction/ErrorDetailsModal.svelte';
 	import InFlightRequestsModal from '#lib/core/transaction/InFlightRequestsModal.svelte';
+	import MessagingPanel from '#lib/ui/messaging/MessagingPanel.svelte';
 
 	const context = getAppContext();
-	const {connection, payment, inFlight, signInChoice} = context;
+	const {
+		connection,
+		payment,
+		inFlight,
+		messaging,
+		messageNotifications,
+		signInChoice,
+	} = context;
 
 	// A running commentary on the transitions that are over before they can be
 	// described: a modal that flashes, a banner that comes and goes. Started
@@ -29,6 +37,10 @@
 	// outside instead of instrumenting `core/`.
 	$effect(() => (params.debug ? startDiagnostics(context) : undefined));
 </script>
+
+<!-- with/messaging: the launcher (fixed) and its side panel (the drawer layer),
+     on every page. -->
+<MessagingPanel {messaging} notifications={messageNotifications} />
 
 {#if params.transactions}
 	<DebugOperations />

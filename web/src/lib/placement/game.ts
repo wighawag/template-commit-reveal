@@ -66,3 +66,10 @@ export const MAIN_PAGE = {
 	route: '/play/',
 	homeLink: 'Online',
 } as const;
+
+/**
+ * The game's conversations within missiv's domain (the page's host), which
+ * the services read (`#lib/context/services.js`, `with/services`): a game
+ * names its own, so two games on one host never share a room.
+ */
+export const MESSAGING_NAMESPACE = 'commit-reveal';

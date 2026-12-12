@@ -176,3 +176,45 @@ web/test/lib/view/pending-operations.test.ts
 # (fuzd changes who sends the reveal), and it runs on main and with/pixi-js.
 # `scripts/rehearse-lan.sh` therefore needs this branch's suites named.
 web/e2e/tests/faucet.e2e.ts
+
+# ---------------------------------------------------------------------------
+# `with/services`: what this branch drops from jolly-roger's `with/services`
+# (its second stem, `upstream/with/services`), below main's.
+#
+# jolly-roger's branch pages: true of jolly-roger's branches, not here. This
+# branch's own page is `README.services.md`.
+#   https://github.com/wighawag/jolly-roger/blob/with/push-notifications/README.push-notifications.md
+#   https://github.com/wighawag/jolly-roger/blob/with/messaging/README.messaging.md
+README.push-notifications.md
+README.messaging.md
+
+# The greetings' trigger ("notify me of new greetings"): its definitions, their
+# test and its suite fold GreetingsRegistry, omitted by main. The trigger
+# service still runs, with this branch's empty list (`web/notifier/triggers.ts`)
+# where a game adds its own.
+web/src/lib/onchain/notifier
+web/test/lib/onchain/notifier.test.ts
+web/e2e/tests/greeting-notifications.e2e.ts
+# and #lib/push's own tests, which drive the store through the greetings'
+# trigger against both services in process: #lib/push is jolly-roger's, byte
+# for byte, and tested at its home (as main does with the indexer's store)
+web/test/lib/push/notifications.test.ts
+web/test/lib/push/registration.test.ts
+
+# Suites whose action IS a greeting, on `/demo` or `/offline-demo`, both
+# omitted by main. What they pin is pinned here by `services.e2e.ts`, through
+# the game: a hosted sign-in sending a transaction, the iPhone's Home Screen
+# hint, and the offline world building no messaging or notifications of its
+# own.
+web/e2e/tests/hosted-signin.e2e.ts
+web/e2e/tests/push-home-screen.e2e.ts
+web/e2e/tests/offline-demo-messaging.e2e.ts
+
+# ---------------------------------------------------------------------------
+# `with/all-services`: the messaging suite, for the reason with/fuzd omits the
+# faucet's: the burner derives ten accounts, all claimed here (fuzd's suites
+# take 7 and 8, the messaging suite took 7), and test/e2e-account-claims.test.ts
+# allows one suite per account. Messaging is with/services' layer, unchanged
+# by the other stems, and its suite runs there; here services.e2e.ts and
+# hosted-other-account-dm.e2e.ts (which claim no account) still drive it.
+web/e2e/tests/messaging.e2e.ts

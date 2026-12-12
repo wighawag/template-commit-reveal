@@ -157,3 +157,47 @@ web/playwright.config.ts                               the game suite with fuzd 
 web/src/lib/placement/context.ts                       the reference game composes the fuzd scheduler and chooses its reveal mode
 web/src/lib/placement/ui/GameHud.svelte                the HUD says who reveals the turn
 web/src/lib/placement/ui/hud.ts                        the same, in the HUD's model
+
+[with/services]
+# AND BELOW THIS LINE, WHAT `with/services` MODIFIES FROM ITS STEMS, `main` and
+# `upstream/with/services` (jolly-roger's `with/services`, held exactly): the
+# reference game with hosted sign-in, push notifications and messaging
+# (README.services.md). Where the two stems meet, a file holds both; the
+# greetings' parts of jolly-roger's branch are omitted (`.offshoot-omissions`).
+
+# Where the two stems meet
+pnpm-lock.yaml                                         the two stems' dependencies, re-resolved together
+web/src/lib/context/AcrossPages.svelte                 main's game diagnostics, and the messaging panel on every page
+web/src/lib/context/index.ts                           main's table-aware composition, and the services composed beside the game's half (withServices)
+package.json                                           main's contracts dependency and jolly-roger's wallet host and notifier scripts together
+web/package.json                                       main's game dependencies and `#app-specific`, and jolly-roger's push, triggers, missiv and wallet host packages and notifier scripts
+web/.env                                               main's switch off, and jolly-roger's wallet host, push server, trigger service and missiv
+web/src/lib/context/types.ts                           main's game types in the context, and the services' members (./services.ts)
+web/src/lib/index.ts                                   main's table kept on every link, and the in-app notifications saying when a push is for another account
+web/test/lib/context/world-connection.test.ts          main's delegation pair from the connection, and the app's factory handed to core with its services
+
+# The game in place of the greetings
+.offshoot-omissions                                    this branch's own omissions below main's: jolly-roger's pages, the greetings' trigger and #lib/push's tests on it, the suites whose action is a greeting
+README.services.md                                     this branch's page, at the path jolly-roger's has: the reference game with jolly-roger's services, what a game writes
+web/.env.localhost                                     the trigger service's app is the game's, commit-reveal (web/notifier/subject.mjs)
+web/notifier/subject.mjs                               the notifier follows the reference game: the Game, its processor's bundle, the app commit-reveal
+web/notifier/triggers.ts                               no trigger yet: the reference game notifies of nothing, a game adds its own here
+web/src/lib/placement/game.ts                          the game names its conversations within missiv's domain (MESSAGING_NAMESPACE), which ./services.ts reads
+web/test/notifier/triggers.test.ts                     the empty list, loaded and bundled into a module that imports nothing
+web/test/lib/context/own-world-services.test.ts        the subscription only, per world: the greetings' notify me is omitted
+web/e2e/tests/messaging.e2e.ts                         on the game's pages: connected on /play, the device registered by the pane's switch alone, the game's namespace, no greeting's author
+web/e2e/tests/hosted-other-account-dm.e2e.ts           on /play, in the game's namespace
+
+[with/all-services]
+# AND BELOW THIS LINE, WHAT `with/all-services` MODIFIES FROM ITS THREE STEMS,
+# `with/all`, `with/fuzd` and `with/services`: every layer of this repo with
+# jolly-roger's services, the branch a game that wants all of them stems from
+# (conquest). Where the stems meet, a file holds both; every other file is one
+# stem's.
+
+dev/ports.env                                          every stem's ports, the local fuzd's moved to 34003: with/services' indexer has 34002
+dev/zellij.kdl                                         every stem's panes: the local fuzd, the wallet host, the notifier's four services
+package.json                                           with/fuzd's local fuzd scripts and with/services' wallet host and notifier scripts
+pnpm-workspace.yaml                                    with/fuzd's fuzd workspace and drand-client fix beside with/pixi-js's asset pipeline build scripts
+web/.env.localhost                                     the dev stack's local fuzd and the notifier's services together
+web/src/lib/placement/context.ts                       the reference game composed with the avatar identity (with/all) and the fuzd scheduler (with/fuzd)

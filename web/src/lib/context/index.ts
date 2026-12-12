@@ -12,6 +12,11 @@
  *   `#app-specific` import (see web/package.json), so a game keeps it beside its own
  *   code and points the import there.
  *
+ * - `./services.ts` is what the app keeps per account outside the chain (this
+ *   subscription at the push server, the chat room and direct messages:
+ *   jolly-roger's `with/services`, by this repo's `with/services`), composed
+ *   beside the game's half and handed to it, so a game carries them unedited.
+ *
  * The core builds the game rather than the other way round, because the order
  * matters: the game needs the connection, and the health/refresh wiring needs
  * the game's chain reads. See the injection point in `core.ts`.
@@ -21,6 +26,7 @@ import type {EIP1193Provider} from 'viem';
 import {createCoreContext, type ConnectionFactory} from './core.js';
 import * as app from '#app-specific';
 import {createAppContext, SIGNER_GRANT} from '#app-specific';
+import {withServices} from './services.js';
 import type {Context} from './types.js';
 import type {PlayerIdentity, RevealScheduler} from '#lib/game/core/seams.js';
 import {params} from '#lib';
@@ -126,7 +132,7 @@ export function createContext(options?: {
 	// remote chain's, with the world's records made the table's.
 	const table = options?.table;
 	return createCoreContext({
-		createApp: createAppContext,
+		createApp: withServices(createAppContext),
 		signerGrant: SIGNER_GRANT,
 		establishConnection:
 			options?.establishConnection ??
