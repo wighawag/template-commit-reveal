@@ -30,6 +30,22 @@
         "with/fuzd",
         "with/pixi-js"
       ]
+    },
+    "upstream/with/services": {
+      "stemBranch": "with/services"
+    },
+    "with/services": {
+      "stem": [
+        "main",
+        "upstream/with/services"
+      ]
+    },
+    "with/all-services": {
+      "stem": [
+        "with/all",
+        "with/fuzd",
+        "with/services"
+      ]
     }
   },
   "verify": "pnpm install && pnpm --filter ./web check && pnpm --filter ./web run test:unit && pnpm --filter ./contracts typescript && npx -y templint@0.1"
