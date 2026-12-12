@@ -39,8 +39,13 @@
 </script>
 
 <!-- with/messaging: the launcher (fixed) and its side panel (the drawer layer),
-     on every page. -->
-<MessagingPanel {messaging} notifications={messageNotifications} />
+     on every page; bottom-right here, the game's HUD holding the bottom-left
+     corner. -->
+<MessagingPanel
+	{messaging}
+	notifications={messageNotifications}
+	corner="bottom-right"
+/>
 
 {#if params.transactions}
 	<DebugOperations />
