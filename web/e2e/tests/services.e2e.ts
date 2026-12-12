@@ -141,7 +141,7 @@ describe('Direct messages in an iPhone tab', () => {
 		await expect(box).toHaveAttribute('data-status', 'unsupported', {
 			timeout: 30_000,
 		});
-		await expect(box).toContainText(/tap Share, then Add to Home Screen/);
+		await expect(box).toContainText(/tap\s+Share, then Add to Home Screen/);
 		await expect(panel.getByTestId('direct-notifications-switch')).toHaveCount(
 			0,
 		);
