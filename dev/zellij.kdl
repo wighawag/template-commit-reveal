@@ -22,6 +22,11 @@ layout {
 		pane name="faucet" command="grun"  {
 			args "contracts:faucet"
 		}
+		// The reveal scheduler (`with/fuzd`): on FUZD_PORT (dev/ports.env), which
+		// web/.env.localhost points PUBLIC_FUZD_URI at, against the local chain.
+		pane name="fuzd" command="grun"  {
+			args "fuzd:dev"
+		}
 		// The account data's sync service (`with/sync`): a local waxdb, the same
 		// protocol as a deployment. Its records are in web/tmp/waxdb, a cache:
 		// every device pushes its data again.

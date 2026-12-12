@@ -137,3 +137,23 @@ web/test/lib/placement/reserve.test.ts                 the reserve per avatar
 # `with/pixi-js` and `with/nft-identity`: nothing. The two merge without a file
 # holding both, so every file is one stem's. An entry belongs here the day a
 # file has to combine them.
+
+[with/fuzd]
+# AND BELOW THIS LINE, WHAT `with/fuzd` MODIFIES FROM `main`: reveals sent by
+# fuzd, a reveal scheduler, with the page closed; a local one in dev and the
+# e2e, and the fallback when it is down.
+
+.offshoot-omissions                                    this branch's own omission below main's: faucet.e2e.ts, since every burner account is claimed here
+package.json                                           the local fuzd service's scripts
+pnpm-lock.yaml                                         @fuzd/client and the local scheduler
+pnpm-workspace.yaml                                    helper-services/fuzd in the workspace, and drand-client's @noble/hashes declared
+dev/zellij.kdl                                         the local fuzd's pane
+dev/ports.env                                          the local fuzd's port, FUZD_PORT
+scripts/run-e2e-tests.sh                               the e2e starts the local fuzd
+web/.env                                               PUBLIC_FUZD_URI and the reveal mode
+web/.env.localhost                                     the local fuzd's URI
+web/package.json                                       @fuzd/client
+web/playwright.config.ts                               the game suite with fuzd live, and the fallback in a stage of its own
+web/src/lib/placement/context.ts                       the reference game composes the fuzd scheduler and chooses its reveal mode
+web/src/lib/placement/ui/GameHud.svelte                the HUD says who reveals the turn
+web/src/lib/placement/ui/hud.ts                        the same, in the HUD's model
