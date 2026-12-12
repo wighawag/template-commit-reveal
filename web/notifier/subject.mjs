@@ -4,7 +4,8 @@
 // indexer and the trigger service's app after it, and scripts/run-e2e-tests.sh
 // gives the app PUBLIC_NOTIFIER under that name. An app whose subject is not
 // the greetings (a game indexing its own contract) changes this file, and no
-// other file of the notifier.
+// other file of the notifier; the app's PUBLIC_NOTIFIER follows `app` too, in
+// web/.env.localhost for the dev stack and in a deployment's own env.
 //
 // HERE, template-commit-reveal's `with/services`: the reference game, its Game
 // contract folded by its own processor (`#lib/placement/indexer`), as the tab's
