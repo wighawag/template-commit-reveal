@@ -13,15 +13,6 @@
     "with/fuzd": {
       "stem": "main"
     },
-    "upstream/with/indexer": {
-      "stemBranch": "with/indexer"
-    },
-    "with/indexer": {
-      "stem": [
-        "main",
-        "upstream/with/indexer"
-      ]
-    },
     "with/all": {
       "stem": [
         "with/pixi-js",
@@ -34,11 +25,10 @@
         "with/fuzd"
       ]
     },
-    "with/fuzd-pixi-indexer": {
+    "with/fuzd-pixi": {
       "stem": [
         "with/fuzd",
-        "with/pixi-js",
-        "with/indexer"
+        "with/pixi-js"
       ]
     }
   },
