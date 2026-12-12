@@ -84,3 +84,30 @@ web/test/lib/context/world-connection.test.ts          the delegation pair is th
 web/test/lib/embedded/world.test.ts                    this game's offline world and its table world, created, staked, restored
 web/test/lib/app-world.ts                              the world test constants: this game's contracts package, its deploy scripts and the Game (read by the stem's offline-world.test.ts)
 web/test/lib/view/operation.test.ts                    cycle, not epoch
+
+[with/services]
+# AND BELOW THIS LINE, WHAT `with/services` MODIFIES FROM ITS STEMS, `main` and
+# `upstream/with/services` (jolly-roger's `with/services`, held exactly): the
+# reference game with hosted sign-in, push notifications and messaging
+# (README.services.md). Where the two stems meet, a file holds both; the
+# greetings' parts of jolly-roger's branch are omitted (`.offshoot-omissions`).
+
+# Where the two stems meet
+package.json                                           main's contracts dependency and jolly-roger's wallet host and notifier scripts together
+web/package.json                                       main's game dependencies and `#app-specific`, and jolly-roger's push, triggers, missiv and wallet host packages and notifier scripts
+web/.env                                               main's switch off, and jolly-roger's wallet host, push server, trigger service and missiv
+web/src/lib/context/types.ts                           main's game types in the context, and the services' members (./services.ts)
+web/src/lib/index.ts                                   main's table kept on every link, and the in-app notifications saying when a push is for another account
+web/test/lib/context/world-connection.test.ts          main's delegation pair from the connection, and the app's factory handed to core with its services
+
+# The game in place of the greetings
+.offshoot-omissions                                    this branch's own omissions below main's: jolly-roger's pages, the greetings' trigger and #lib/push's tests on it, the suites whose action is a greeting
+README.services.md                                     this branch's page, at the path jolly-roger's has: the reference game with jolly-roger's services, what a game writes
+web/.env.localhost                                     the trigger service's app is the game's, commit-reveal (web/notifier/subject.mjs)
+web/notifier/subject.mjs                               the notifier follows the reference game: the Game, its processor's bundle, the app commit-reveal
+web/notifier/triggers.ts                               no trigger yet: the reference game notifies of nothing, a game adds its own here
+web/src/lib/placement/game.ts                          the game names its conversations within missiv's domain (MESSAGING_NAMESPACE), which ./services.ts reads
+web/test/notifier/triggers.test.ts                     the empty list, loaded and bundled into a module that imports nothing
+web/test/lib/context/own-world-services.test.ts        the subscription only, per world: the greetings' notify me is omitted
+web/e2e/tests/messaging.e2e.ts                         on the game's pages: connected on /play, the device registered by the pane's switch alone, the game's namespace, no greeting's author
+web/e2e/tests/hosted-other-account-dm.e2e.ts           on /play, in the game's namespace
