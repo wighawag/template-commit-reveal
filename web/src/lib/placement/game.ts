@@ -70,6 +70,7 @@ export const MAIN_PAGE = {
 /**
  * The game's conversations within missiv's domain (the page's host), which
  * the services read (`#lib/context/services.js`, `with/services`): a game
- * names its own, so two games on one host never share a room.
+ * names its own, so two games on one host never share conversations (the
+ * chat room is the host's).
  */
 export const MESSAGING_NAMESPACE = 'commit-reveal';
