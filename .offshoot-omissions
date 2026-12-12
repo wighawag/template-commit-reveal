@@ -203,9 +203,9 @@ web/test/lib/push/registration.test.ts
 
 # Suites whose action IS a greeting, on `/demo` or `/offline-demo`, both
 # omitted by main. What they pin is pinned here by `services.e2e.ts`, through
-# the game: a hosted sign-in sending a transaction, the iPhone's Home Screen
-# hint, and the offline world building no messaging or notifications of its
-# own.
+# the game: a hosted sign-in joining the room with no wallet (and a refused
+# permission still signing in), the iPhone's Home Screen hint, and the offline
+# world building no messaging or notifications of its own.
 web/e2e/tests/hosted-signin.e2e.ts
 web/e2e/tests/push-home-screen.e2e.ts
 web/e2e/tests/offline-demo-messaging.e2e.ts

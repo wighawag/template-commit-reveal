@@ -63,6 +63,23 @@ async function signInByMnemonic(
 		.toBe('SignedIn');
 }
 
+/** Open the messages panel and register with missiv, with no wallet to ask. */
+async function joinTheRoom(page: Page) {
+	await page.getByTestId('messaging-launcher').click();
+	const panel = page.getByTestId('messaging-panel');
+	await expect(panel).toBeVisible();
+	await panel.getByTestId('messaging-tab-room').click();
+	const register = panel.getByTestId('messaging-register');
+	await expect(register.or(panel.getByTestId('room-composer'))).toBeVisible({
+		timeout: 30_000,
+	});
+	if (await register.isVisible()) await register.click();
+	await expect(panel).toHaveAttribute('data-status', 'registered', {
+		timeout: 30_000,
+	});
+	return panel;
+}
+
 describe('Hosted sign-in on the game', () => {
 	test.skip(!MESSAGING, 'the run did not start missiv');
 
@@ -79,18 +96,7 @@ describe('Hosted sign-in on the game', () => {
 			'0x90f79bf6eb2c4f870365e785982e1f101e93b906',
 		);
 
-		await page.getByTestId('messaging-launcher').click();
-		const panel = page.getByTestId('messaging-panel');
-		await expect(panel).toBeVisible();
-		await panel.getByTestId('messaging-tab-room').click();
-		const register = panel.getByTestId('messaging-register');
-		await expect(register.or(panel.getByTestId('room-composer'))).toBeVisible({
-			timeout: 30_000,
-		});
-		if (await register.isVisible()) await register.click();
-		await expect(panel).toHaveAttribute('data-status', 'registered', {
-			timeout: 30_000,
-		});
+		const panel = await joinTheRoom(page);
 		await expect(panel.getByTestId('room-composer')).toBeVisible();
 	});
 
@@ -127,10 +133,9 @@ describe('Direct messages in an iPhone tab', () => {
 		});
 		await page.goto('/play');
 		await expect(page.locator('canvas')).toBeVisible({timeout: 30_000});
-		// the pane shows its switch to an account
+		// the pane shows its switch to a registered account
 		await signInByMnemonic(page, {index: 5, permission: 'grant'});
-		await page.getByTestId('messaging-launcher').click();
-		const panel = page.getByTestId('messaging-panel');
+		const panel = await joinTheRoom(page);
 		await panel.getByTestId('messaging-tab-direct').click();
 		const box = panel.getByTestId('direct-notifications');
 		await expect(box).toHaveAttribute('data-status', 'unsupported', {
