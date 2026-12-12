@@ -201,3 +201,8 @@ package.json                                           with/fuzd's local fuzd sc
 pnpm-workspace.yaml                                    with/fuzd's fuzd workspace and drand-client fix beside with/pixi-js's asset pipeline build scripts
 web/.env.localhost                                     the dev stack's local fuzd and the notifier's services together
 web/src/lib/placement/context.ts                       the reference game composed with the avatar identity (with/all) and the fuzd scheduler (with/fuzd)
+pnpm-lock.yaml                                         the stems' dependencies (pixi, avatars, fuzd, jolly-roger's services), resolved together
+web/package.json                                       with/all's, with/fuzd's and with/services' dependencies and scripts together
+web/.env                                               with/fuzd's scheduler and with/services' wallet host, push server, trigger service and missiv
+scripts/run-e2e-tests.sh                               the e2e starts the local fuzd (with/fuzd) and the wallet host and the notifier with missiv (with/services)
+.offshoot-omissions                                    the stems' omissions together, and this branch's: the messaging suite, every burner account being claimed here
