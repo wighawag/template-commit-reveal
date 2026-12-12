@@ -43,9 +43,12 @@ describe('A reveal sent by fuzd', () => {
 		authoriseBrowser: Parameters<typeof authoriseToPlay>[1],
 		count: number,
 	) {
+		const turn = await commitAScheduledTurn(page, authoriseBrowser, count);
+		// Read AFTER the commit: a token identity exists only once the avatar is
+		// minted, which `commitAScheduledTurn` does, where an account is known
+		// from the start. See `README.nft-identity-fuzd.md` on `with/nft-identity-fuzd`.
 		const facts = await appFacts(page);
 		expect(facts.signer, 'the browser key should be ready').toBeTruthy();
-		const turn = await commitAScheduledTurn(page, authoriseBrowser, count);
 		const chunk = await actionsPerReveal(page);
 		const chunks = Math.ceil(count / chunk);
 		expect(turn.schedule.batchSize, 'the whole reveal is one batch').toBe(
@@ -124,15 +127,17 @@ describe('A reveal sent by fuzd', () => {
 			'a reveal by fuzd is not a missed one',
 		).toBe('Clear');
 
-		// The board has its cells.
-		const placementCost = BigInt(facts.placementCost);
+		// The board has its cells: ONE NEW CLAIMANT PER CELL, as in
+		// `game.e2e.ts` on `with/nft-identity`. A placement costs nothing where
+		// custody of the avatar is the stake, so `stakeOnCell` counts claims
+		// there, and `with/fuzd`'s `+ placementCost` would be `+ 0` against a
+		// count that moved. See `README.nft-identity-fuzd.md` on `with/nft-identity-fuzd`.
 		await expect
 			.poll(
 				async () => {
 					for (const cellID of turn.cells) {
 						const now = BigInt(await stakeOnCell(later, cellID));
-						if (now !== (turn.before.get(cellID) ?? 0n) + placementCost)
-							return false;
+						if (now !== (turn.before.get(cellID) ?? 0n) + 1n) return false;
 					}
 					return true;
 				},

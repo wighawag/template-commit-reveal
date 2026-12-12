@@ -27,8 +27,9 @@ describe('A scheduled reveal when fuzd is down', () => {
 	}) => {
 		test.setTimeout(300_000);
 		const page = connectedPage;
-		const facts = await appFacts(page);
 		const turn = await commitAScheduledTurn(page, authoriseBrowser, 1);
+		// Read AFTER the commit, when a token identity exists (see `fuzd.e2e.ts`).
+		const facts = await appFacts(page);
 		expect((await currentPhase(page)).phase).not.toBe('reveal');
 
 		// fuzd goes down AFTER scheduling the turn, the page staying open.
