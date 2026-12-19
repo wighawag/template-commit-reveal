@@ -179,10 +179,11 @@ web/.env.localhost                                     the trigger service's app
 web/notifier/subject.mjs                               the notifier follows the reference game: the Game, its processor's bundle, the app commit-reveal
 web/notifier/triggers.ts                               no trigger yet: the reference game notifies of nothing, a game adds its own here
 web/src/lib/placement/game.ts                          the game names its conversations within missiv's domain (MESSAGING_NAMESPACE), which ./services.ts reads
+web/e2e/routes.ts                                      the game's namespace among the suites' names too (MESSAGING_NAMESPACE, commit-reveal), the one the push hand-off suites send
 web/test/notifier/triggers.test.ts                     the empty list, loaded and bundled into a module that imports nothing
 web/test/lib/context/own-world-services.test.ts        the subscription only, per world: the greetings' notify me is omitted
-web/e2e/tests/messaging.e2e.ts                         on the game's pages: connected on /play, the device registered by the pane's switch alone, the game's namespace, no greeting's author
-web/e2e/tests/hosted-other-account-dm.e2e.ts           on /play, in the game's namespace
+web/e2e/tests/messaging.e2e.ts                         on the game's pages: connected on /play, the device registered by the pane's switch alone, no greeting's author
+web/e2e/tests/hosted-other-account-dm.e2e.ts           on /play
 
 [with/all-services]
 # AND BELOW THIS LINE, WHAT `with/all-services` MODIFIES FROM ITS THREE STEMS,
