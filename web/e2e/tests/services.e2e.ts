@@ -1,6 +1,7 @@
 import {test, expect, describe, chooseTheWorld} from '../fixtures/test';
 import type {Page} from '@playwright/test';
 import {getConversationID} from '@missiv/common';
+import {MESSAGING_NAMESPACE} from '#app-specific/e2e';
 
 /**
  * TEMPLATE-COMMIT-REVEAL'S `with/services`, through the game: what jolly-roger's
@@ -200,7 +201,7 @@ describe('The offline world - no notifications or messaging of its own', () => {
 		const handoff = {
 			missiv: {
 				type: 'message',
-				namespace: 'commit-reveal',
+				namespace: MESSAGING_NAMESPACE,
 				// missiv 0.10 (ADR-0008): `<greater>,<lesser>`, the members lowercased
 				conversationID: getConversationID(recipient, sender),
 				recipient,
