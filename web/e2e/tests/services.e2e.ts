@@ -1,4 +1,10 @@
-import {test, expect, describe, chooseTheWorld} from '../fixtures/test';
+import {
+	test,
+	expect,
+	describe,
+	chooseTheWorld,
+	expectTheOfflineWorldUp,
+} from '../fixtures/test';
 import type {Page} from '@playwright/test';
 import {getConversationID} from '@missiv/common';
 import {MESSAGING_NAMESPACE} from '#app-specific/e2e';
@@ -157,9 +163,9 @@ async function bootTheWorld(page: Page) {
 	});
 	await chooseTheWorld(page);
 	await page.getByTestId('sit-down').click();
-	await expect(
-		page.getByText('Everything below runs against a chain inside this tab'),
-	).toBeVisible({timeout: 120_000});
+	// The route's handle, not the world's bar: a game may declare no chrome on
+	// that surface (`OFFLINE_CHROME`).
+	await expectTheOfflineWorldUp(page);
 }
 
 // DF19a: the world's context is for the account the tab generated, which has
