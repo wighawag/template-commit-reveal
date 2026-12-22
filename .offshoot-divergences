@@ -91,7 +91,7 @@ web/test/lib/view/operation.test.ts                    cycle, not epoch
 
 # Where the two stems meet
 pnpm-lock.yaml                                         the two stems' dependencies, re-resolved together
-web/src/lib/context/AcrossPages.svelte                 the messaging panel on every page, its launcher bottom-right: the game's HUD holds the bottom-left corner
+web/src/lib/context/AcrossPages.svelte                 the messaging panel on every page, its launcher bottom-right unless the game says otherwise (MESSAGING_LAUNCHER): the game's HUD holds the bottom-left corner
 web/src/lib/context/index.ts                           main's table-aware composition, and the services composed beside the game's half (withServices)
 package.json                                           main's contracts dependency and jolly-roger's wallet host and notifier scripts together
 web/package.json                                       main's game dependencies and `#app-specific`, and jolly-roger's push, triggers, missiv and wallet host packages and notifier scripts
@@ -106,7 +106,7 @@ README.services.md                                     this branch's page, at th
 web/.env.localhost                                     the trigger service's app is the game's, commit-reveal (web/notifier/subject.mjs)
 web/notifier/subject.mjs                               the notifier follows the reference game: the Game, its processor's bundle, the app commit-reveal
 web/notifier/triggers.ts                               no trigger yet: the reference game notifies of nothing, a game adds its own here
-web/src/lib/placement/game.ts                          the game names its conversations within missiv's domain (MESSAGING_NAMESPACE), which ./services.ts reads
+web/src/lib/placement/game.ts                          the game names its conversations within missiv's domain (MESSAGING_NAMESPACE), which ./services.ts reads, and its header names the launcher's option (MESSAGING_LAUNCHER)
 web/e2e/routes.ts                                      the game's namespace among the suites' names too (MESSAGING_NAMESPACE, commit-reveal), the one the push hand-off suites send
 web/test/notifier/triggers.test.ts                     the empty list, loaded and bundled into a module that imports nothing
 web/test/lib/context/own-world-services.test.ts        the subscription only, per world: the greetings' notify me is omitted

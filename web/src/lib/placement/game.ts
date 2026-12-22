@@ -40,6 +40,12 @@
  * in `#lib/play-chrome.js`; the app's when absent, as here. A page with no
  * app navbar carries the suites' connection handles itself (see there).
  *
+ * AND `MESSAGING_LAUNCHER` (`with/services`), whether the messaging launcher
+ * shows on the app's pages and in which corner (`satisfies MessagingLauncher`
+ * of `#lib/context/messaging-launcher.js`: `{shown: false}` for none, the
+ * panel still opening from a clicked notification); bottom-right when absent,
+ * as here.
+ *
  * The two contract choices are FUNCTIONS OF THE TYPED DEPLOYMENTS and not
  * names, so naming a contract the deployment does not have is a compile error
  * here, in the game, rather than a string the framework looks up and gets
