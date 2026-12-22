@@ -5,6 +5,7 @@ import {
 	chooseTheWorld,
 	expectTheOfflineWorldUp,
 } from '../fixtures/test';
+import {openMessages} from '../fixtures/messaging';
 import type {Page} from '@playwright/test';
 import {getConversationID} from '@missiv/common';
 import {MESSAGING_NAMESPACE} from '#app-specific/e2e';
@@ -72,9 +73,7 @@ async function signInByMnemonic(
 
 /** Open the messages panel and register with missiv, with no wallet to ask. */
 async function joinTheRoom(page: Page) {
-	await page.getByTestId('messaging-launcher').click();
-	const panel = page.getByTestId('messaging-panel');
-	await expect(panel).toBeVisible();
+	const panel = await openMessages(page);
 	await panel.getByTestId('messaging-tab-room').click();
 	const register = panel.getByTestId('messaging-register');
 	await expect(register.or(panel.getByTestId('room-composer'))).toBeVisible({

@@ -13,6 +13,7 @@
 	import ErrorDetailsModal from '#lib/core/transaction/ErrorDetailsModal.svelte';
 	import InFlightRequestsModal from '#lib/core/transaction/InFlightRequestsModal.svelte';
 	import MessagingPanel from '#lib/ui/messaging/MessagingPanel.svelte';
+	import {messagingLauncher} from './messaging-launcher.js';
 
 	const {
 		connection,
@@ -22,6 +23,8 @@
 		messageNotifications,
 		signInChoice,
 	} = getAppContext();
+
+	const launcher = messagingLauncher('bottom-right');
 </script>
 
 <!-- THE APP'S OWN app-wide components (`APP_OVERLAYS` of its `#app-specific`
@@ -34,11 +37,15 @@
 
 <!-- with/messaging: the launcher (fixed) and its side panel (the drawer layer),
      on every page; bottom-right here, the game's HUD holding the bottom-left
-     corner. -->
+     corner. Whether the launcher shows, and in which corner, is the app's to say
+     (`MESSAGING_LAUNCHER` of its `#app-specific` module, read by
+     ./messaging-launcher.ts); this node's corner is what it gets when it says
+     nothing. -->
 <MessagingPanel
 	{messaging}
 	notifications={messageNotifications}
-	corner="bottom-right"
+	corner={launcher.corner}
+	launcher={launcher.shown}
 />
 
 {#if params.transactions}
