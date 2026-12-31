@@ -31,7 +31,7 @@
 		deviceLink,
 	} = getAppContext();
 
-	const launcher = messagingLauncher();
+	const launcher = messagingLauncher('bottom-right');
 </script>
 
 <!-- THE APP'S OWN app-wide components (`APP_OVERLAYS` of its `#app-specific`
@@ -43,9 +43,11 @@
 {/each}
 
 <!-- with/messaging: the launcher (fixed) and its side panel (the drawer layer),
-     on every page. Whether the launcher shows, and in which corner, is the
-     app's to say (`MESSAGING_LAUNCHER` of its `#app-specific` module, read by
-     ./messaging-launcher.ts). -->
+     on every page; bottom-right here, the game's HUD holding the bottom-left
+     corner. Whether the launcher shows, and in which corner, is the app's to say
+     (`MESSAGING_LAUNCHER` of its `#app-specific` module, read by
+     ./messaging-launcher.ts); this node's corner is what it gets when it says
+     nothing. -->
 <MessagingPanel
 	{messaging}
 	notifications={messageNotifications}
