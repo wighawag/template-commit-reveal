@@ -16,6 +16,7 @@
 	import {messagingLauncher} from './messaging-launcher.js';
 
 	import {quietViews} from '#lib/core/auto-account/index.js';
+	import {DeviceLinkWindow} from '#lib/ui/device-link/index.js';
 
 	import {canonicalURL} from '../../web-config.json';
 
@@ -27,9 +28,10 @@
 		messageNotifications,
 		signInChoice,
 		autoAccount,
+		deviceLink,
 	} = getAppContext();
 
-	const launcher = messagingLauncher('bottom-right');
+	const launcher = messagingLauncher();
 </script>
 
 <!-- THE APP'S OWN app-wide components (`APP_OVERLAYS` of its `#app-specific`
@@ -41,11 +43,9 @@
 {/each}
 
 <!-- with/messaging: the launcher (fixed) and its side panel (the drawer layer),
-     on every page; bottom-right here, the game's HUD holding the bottom-left
-     corner. Whether the launcher shows, and in which corner, is the app's to say
-     (`MESSAGING_LAUNCHER` of its `#app-specific` module, read by
-     ./messaging-launcher.ts); this node's corner is what it gets when it says
-     nothing. -->
+     on every page. Whether the launcher shows, and in which corner, is the
+     app's to say (`MESSAGING_LAUNCHER` of its `#app-specific` module, read by
+     ./messaging-launcher.ts). -->
 <MessagingPanel
 	{messaging}
 	notifications={messageNotifications}
@@ -62,6 +62,10 @@
 {/if}
 
 <PendingOperationModal />
+
+{#if deviceLink}
+	<DeviceLinkWindow {deviceLink} />
+{/if}
 
 <InsufficientFundsModal />
 <!-- After the funds modal, because it is opened FROM it when the signer is the
